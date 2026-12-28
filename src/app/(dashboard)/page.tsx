@@ -33,25 +33,36 @@ function StatCard({
 }
 
 export default async function DashboardPage() {
-  const supabase = await createClient()
+  let totalLeads = 0
+  let activeStudents = 0
+  let totalRevenue = 0
+  let monthlyIncome = 0
+  let recentLeads: { id: string; name: string; stage: string; created_at: string }[] = []
+  let recentSales: Record<string, unknown>[] = []
 
-  const [leadsRes, studentsRes, salesRes, transactionsRes, recentLeadsRes, recentSalesRes] = await Promise.all([
-    supabase.from('leads').select('id', { count: 'exact', head: true }),
-    supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'active'),
-    supabase.from('sales').select('final_price'),
-    supabase.from('financial_transactions').select('type, amount'),
-    supabase.from('leads').select('id, name, stage, created_at').order('created_at', { ascending: false }).limit(5),
-    supabase.from('sales').select('*, students(name)').order('sale_date', { ascending: false }).limit(5),
-  ])
+  try {
+    const supabase = await createClient()
 
-  const totalLeads = leadsRes.count ?? 0
-  const activeStudents = studentsRes.count ?? 0
-  const totalRevenue = (salesRes.data ?? []).reduce((sum, s) => sum + Number(s.final_price), 0)
-  const monthlyIncome = (transactionsRes.data ?? [])
-    .filter(t => t.type === 'income')
-    .reduce((sum, t) => sum + Number(t.amount), 0)
-  const recentLeads = recentLeadsRes.data ?? []
-  const recentSales = recentSalesRes.data ?? []
+    const [leadsRes, studentsRes, salesRes, transactionsRes, recentLeadsRes, recentSalesRes] = await Promise.all([
+      supabase.from('leads').select('id', { count: 'exact', head: true }),
+      supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'active'),
+      supabase.from('sales').select('final_price'),
+      supabase.from('financial_transactions').select('type, amount'),
+      supabase.from('leads').select('id, name, stage, created_at').order('created_at', { ascending: false }).limit(5),
+      supabase.from('sales').select('*, students(name)').order('sale_date', { ascending: false }).limit(5),
+    ])
+
+    totalLeads = leadsRes.count ?? 0
+    activeStudents = studentsRes.count ?? 0
+    totalRevenue = (salesRes.data ?? []).reduce((sum, s) => sum + Number(s.final_price), 0)
+    monthlyIncome = (transactionsRes.data ?? [])
+      .filter(t => t.type === 'income')
+      .reduce((sum, t) => sum + Number(t.amount), 0)
+    recentLeads = recentLeadsRes.data ?? []
+    recentSales = recentSalesRes.data ?? []
+  } catch (e) {
+    console.error('Dashboard error:', e)
+  }
 
   const stageColors: Record<string, string> = {
     new: 'bg-blue-500/15 text-blue-400',
