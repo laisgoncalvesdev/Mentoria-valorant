@@ -31,12 +31,12 @@ export function BonusPage({
 
   function handleDeleteBonus(id: string) {
     if (!confirm('Excluir este bônus?')) return
-    startTransition(async () => { await deleteBonus(id) })
+    startTransition(async () => { try { await deleteBonus(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   function handleRemoveAssignment(id: string) {
     if (!confirm('Remover esta atribuição de bônus?')) return
-    startTransition(async () => { await removeStudentBonus(id) })
+    startTransition(async () => { try { await removeStudentBonus(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   return (

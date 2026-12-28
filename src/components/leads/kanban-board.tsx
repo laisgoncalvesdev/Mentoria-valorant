@@ -37,7 +37,7 @@ export function KanbanBoard({ leads }: { leads: Lead[] }) {
     const lead = leads.find(l => l.id === draggedId)
     if (lead && lead.stage !== stage) {
       startTransition(async () => {
-        await updateLeadStage(draggedId, stage)
+        try { await updateLeadStage(draggedId, stage) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') }
       })
     }
     setDraggedId(null)
@@ -45,7 +45,7 @@ export function KanbanBoard({ leads }: { leads: Lead[] }) {
 
   function handleDelete(id: string) {
     startTransition(async () => {
-      await deleteLead(id)
+      try { await deleteLead(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') }
     })
   }
 

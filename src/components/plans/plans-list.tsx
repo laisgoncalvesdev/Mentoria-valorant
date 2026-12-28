@@ -15,7 +15,7 @@ export function PlansList({ plans }: { plans: Plan[] }) {
   function handleDelete(id: string) {
     if (!confirm('Excluir este plano?')) return
     startTransition(async () => {
-      await deletePlan(id)
+      try { await deletePlan(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') }
     })
   }
 

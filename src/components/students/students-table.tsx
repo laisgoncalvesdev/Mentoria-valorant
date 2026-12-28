@@ -31,7 +31,11 @@ export function StudentsTable({ students }: { students: Student[] }) {
   function handleDelete(id: string) {
     if (!confirm('Excluir este aluno?')) return
     startTransition(async () => {
-      await deleteStudent(id)
+      try {
+        await deleteStudent(id)
+      } catch (e) {
+        alert(e instanceof Error ? e.message : 'Erro ao excluir aluno')
+      }
     })
   }
 

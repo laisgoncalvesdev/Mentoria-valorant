@@ -21,7 +21,7 @@ export function FinancialPage({
 
   function handleDelete(id: string) {
     if (!confirm('Excluir esta transação?')) return
-    startTransition(async () => { await deleteTransaction(id) })
+    startTransition(async () => { try { await deleteTransaction(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   return (

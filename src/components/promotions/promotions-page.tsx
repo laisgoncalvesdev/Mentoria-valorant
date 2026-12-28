@@ -11,12 +11,12 @@ export function PromotionsPage({ promotions }: { promotions: Promotion[] }) {
   const [pending, startTransition] = useTransition()
 
   function handleToggle(id: string, active: boolean) {
-    startTransition(async () => { await togglePromotion(id, active) })
+    startTransition(async () => { try { await togglePromotion(id, active) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   function handleDelete(id: string) {
     if (!confirm('Excluir esta promoção?')) return
-    startTransition(async () => { await deletePromotion(id) })
+    startTransition(async () => { try { await deletePromotion(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   return (

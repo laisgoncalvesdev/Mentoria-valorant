@@ -39,11 +39,11 @@ export function SalesTable({
 
   function handleDelete(id: string) {
     if (!confirm('Excluir esta venda e todas as parcelas?')) return
-    startTransition(async () => { await deleteSale(id) })
+    startTransition(async () => { try { await deleteSale(id) } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   function handleConfirmPayment(paymentId: string) {
-    startTransition(async () => { await updatePaymentStatus(paymentId, 'paid') })
+    startTransition(async () => { try { await updatePaymentStatus(paymentId, 'paid') } catch(e) { alert(e instanceof Error ? e.message : 'Erro') } })
   }
 
   return (
