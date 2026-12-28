@@ -65,7 +65,7 @@ export async function createSale(formData: FormData) {
 export async function updateSaleStatus(id: string, status: PaymentStatus) {
   const supabase = await createClient()
   const { error } = await supabase.from('sales').update({ payment_status: status }).eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/vendas')
 }
 
@@ -79,10 +79,10 @@ export async function updatePaymentStatus(id: string, status: 'pending' | 'paid'
       paid_date: paidDate || new Date().toISOString().split('T')[0],
       confirmed_by: user?.id ?? null,
     }).eq('id', id)
-    if (error) throw error
+    if (error) throw new Error(error.message)
   } else {
     const { error } = await supabase.from('payments').update({ status }).eq('id', id)
-    if (error) throw error
+    if (error) throw new Error(error.message)
   }
 
   revalidatePath('/vendas')
@@ -91,7 +91,7 @@ export async function updatePaymentStatus(id: string, status: 'pending' | 'paid'
 export async function deleteSale(id: string) {
   const supabase = await createClient()
   const { error } = await supabase.from('sales').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/vendas')
   revalidatePath('/')
 }

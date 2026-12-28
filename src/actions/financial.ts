@@ -19,7 +19,7 @@ export async function createTransaction(formData: FormData) {
   }
 
   const { error } = await supabase.from('financial_transactions').insert(transaction)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/financeiro')
   revalidatePath('/')
@@ -28,7 +28,7 @@ export async function createTransaction(formData: FormData) {
 export async function deleteTransaction(id: string) {
   const supabase = await createClient()
   const { error } = await supabase.from('financial_transactions').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/financeiro')
   revalidatePath('/')
 }
@@ -50,6 +50,6 @@ export async function saveGoal(formData: FormData) {
     .from('financial_goals')
     .upsert(goal, { onConflict: 'month' })
 
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/financeiro')
 }

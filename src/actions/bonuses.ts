@@ -16,14 +16,14 @@ export async function createBonus(formData: FormData) {
   }
 
   const { error } = await supabase.from('bonuses').insert(bonus)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/bonus')
 }
 
 export async function deleteBonus(id: string) {
   const supabase = await createClient()
   const { error } = await supabase.from('bonuses').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/bonus')
 }
 
@@ -39,13 +39,13 @@ export async function assignBonus(formData: FormData) {
   }
 
   const { error } = await supabase.from('student_bonuses').insert(assignment)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/bonus')
 }
 
 export async function removeStudentBonus(id: string) {
   const supabase = await createClient()
   const { error } = await supabase.from('student_bonuses').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/bonus')
 }

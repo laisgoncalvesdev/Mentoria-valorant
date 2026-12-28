@@ -21,20 +21,20 @@ export async function createPromotion(formData: FormData) {
   }
 
   const { error } = await supabase.from('promotions').insert(promo)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/promocoes')
 }
 
 export async function togglePromotion(id: string, isActive: boolean) {
   const supabase = await createClient()
   const { error } = await supabase.from('promotions').update({ is_active: !isActive }).eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/promocoes')
 }
 
 export async function deletePromotion(id: string) {
   const supabase = await createClient()
   const { error } = await supabase.from('promotions').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/promocoes')
 }

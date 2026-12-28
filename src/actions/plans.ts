@@ -17,7 +17,7 @@ export async function createPlan(formData: FormData) {
   }
 
   const { error } = await supabase.from('plans').insert(plan)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/planos')
 }
@@ -36,7 +36,7 @@ export async function updatePlan(id: string, formData: FormData) {
   }
 
   const { error } = await supabase.from('plans').update(updates).eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/planos')
 }
@@ -45,7 +45,7 @@ export async function deletePlan(id: string) {
   const supabase = await createClient()
 
   const { error } = await supabase.from('plans').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/planos')
 }

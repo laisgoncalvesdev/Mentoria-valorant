@@ -11,7 +11,7 @@ export async function getLeads() {
     .select('*')
     .order('created_at', { ascending: false })
 
-  if (error) throw error
+  if (error) throw new Error(error.message)
   return data
 }
 
@@ -36,7 +36,7 @@ export async function createLead(formData: FormData) {
   }
 
   const { error } = await supabase.from('leads').insert(lead)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/leads')
   revalidatePath('/')
@@ -60,7 +60,7 @@ export async function updateLead(id: string, formData: FormData) {
   }
 
   const { error } = await supabase.from('leads').update(updates).eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/leads')
   revalidatePath('/')
@@ -74,7 +74,7 @@ export async function updateLeadStage(id: string, stage: LeadStage) {
     .update({ stage })
     .eq('id', id)
 
-  if (error) throw error
+  if (error) throw new Error(error.message)
   revalidatePath('/leads')
   revalidatePath('/')
 }
@@ -83,7 +83,7 @@ export async function deleteLead(id: string) {
   const supabase = await createClient()
 
   const { error } = await supabase.from('leads').delete().eq('id', id)
-  if (error) throw error
+  if (error) throw new Error(error.message)
 
   revalidatePath('/leads')
   revalidatePath('/')
