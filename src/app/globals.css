@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: rgb(255 70 85);
+  --color-accent-hover: rgb(230 62 77);
+  --color-accent-soft: rgb(255 70 85 / 0.12);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --sidebar-bg: #0c1118;
+  --card-bg: #18181b;
+  --card-border: #27272a;
+  --muted: #71717a;
+  --muted-foreground: #a1a1aa;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
