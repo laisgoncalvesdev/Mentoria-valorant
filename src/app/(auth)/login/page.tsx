@@ -25,14 +25,14 @@ export default function LoginPage() {
       })
 
       if (authError) {
-        setError('E-mail ou senha incorretos.')
+        setError(authError.message)
         setLoading(false)
         return
       }
 
       window.location.href = '/'
-    } catch {
-      setError('Erro de conexão. Tente novamente.')
+    } catch (e) {
+      setError(`Erro: ${e instanceof Error ? e.message : String(e)}`)
       setLoading(false)
     }
   }
