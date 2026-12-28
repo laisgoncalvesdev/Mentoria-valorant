@@ -8,26 +8,22 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  let userName = 'Admin'
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
 
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+  if (!user) {
+    redirect('/login')
+  }
 
-    if (!user) {
-      redirect('/login')
-    }
+  let userName = user.email || 'Admin'
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('full_name')
+    .eq('id', user.id)
+    .single()
 
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('full_name')
-      .eq('id', user.id)
-      .single()
-
-    userName = profile?.full_name || user.email || 'Admin'
-  } catch (e) {
-    if ((e as { digest?: string })?.digest === 'NEXT_REDIRECT') throw e
-    console.error('Layout error:', e)
+  if (profile?.full_name) {
+    userName = profile.full_name
   }
 
   return (
